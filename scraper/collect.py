@@ -107,6 +107,7 @@ def parse_german_data_events(source):
             "venue": event.get("venue") or None,
             "city": "Munich",
             "starts_at": starts_at,
+            "all_day": bool(event.get("allDay", False)),
             "url": event_url,
             "source_name": source["name"],
         })
