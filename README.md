@@ -39,3 +39,17 @@ Music & nightlife; Food & markets; Art & culture; Technology; Sports; Outdoor ac
 The collector supports RSS/Atom feeds and the German Data Events JSON format. RSS event dates are only populated when a feed supplies a recognisable event-start field; publication dates are never substituted. Individual providers may need a source-specific parser. The collector does not yet detect cancellations independently or guarantee completeness.
 
 Saved events are local to each browser/device and are not shared between users. The event catalogue itself is shared by everyone who visits the deployed app.
+
+
+## Event coverage policy
+- **Next 14 days:** broad discovery from permitted event feeds, including smaller concerts, nightlife, markets, exhibitions, talks, meetups, workshops and sports.
+- **Beyond 14 days:** curated major highlights only. The initial 2027 list is seeded from the Tourismus Initiative München highlights calendar and linked to organiser pages where available.
+- The collector only imports exact Munich city results from the short-term feeds; it does not silently widen the area to all of Bavaria.
+- Eventsimple is queried only for the rolling 14-day window (not its complete inventory). The collector makes one request per daily run, stores a partial date-filtered subset, omits descriptions because entry-level text licences can vary, links to the original organiser URL, and displays the required “Data: Eventsimple” attribution with a link. Its terms require no more than one request per second, at least 15 minutes of caching, and prohibit copying/redistributing the complete inventory.
+- German Data Events explicitly permits reuse in apps and asks that each reused listing link to its event page. Its feed is checked for freshness before import.
+- Long-range major events are maintained in `scraper/major-events.json`; dates without confirmation are not added as fixed events.
+
+## Source references
+- German Data Events reuse terms and feed schema: https://germandataevents.com/en/data/
+- Eventsimple API, endpoints and fair-use terms: https://eventsimple.de/api
+- Tourismus Initiative München 2027 highlights: https://tim-muenchen.de/highlights/
