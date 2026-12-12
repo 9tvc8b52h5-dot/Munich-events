@@ -53,6 +53,19 @@ def category_for_eventsimple(event):
     return mapping.get(key, "Art & culture")
 
 
+def include_in_near_term(starts_at, ends_at, all_day, start_day, end_day, now):
+    start_dt = datetime.fromisoformat(starts_at)
+    end_dt = datetime.fromisoformat(ends_at) if ends_at else None
+    overlaps_window = start_day <= start_dt.date() <= end_day or (
+        end_dt is not None and start_dt.date() < start_day <= end_dt.date()
+    )
+    if not overlaps_window:
+        return False
+    if all_day:
+        return (end_dt.date() if end_dt else start_dt.date()) >= now.date()
+    return start_dt >= now or (end_dt is not None and end_dt >= now)
+
+
 def parse_eventsimple(source, start_day, end_day):
     params = {
         "from": start_day.isoformat(),
@@ -71,8 +84,9 @@ def parse_eventsimple(source, start_day, end_day):
         starts_at = parse_date(event.get("starts_at") or event.get("start_date"))
         if not starts_at:
             continue
-        start_dt = datetime.fromisoformat(starts_at)
-        if start_dt.date() < start_day or start_dt.date() > end_day:
+        ends_at = parse_date(event.get("ends_at") or event.get("end_date"))
+        all_day = bool(event.get("all_day", False))
+        if not include_in_near_term(starts_at, ends_at, all_day, start_day, end_day, datetime.now(BERLIN)):
             continue
         title = str(event.get("title", "")).strip()
         organiser_url = event.get("url")
@@ -87,8 +101,8 @@ def parse_eventsimple(source, start_day, end_day):
             "venue": event.get("venue") or None,
             "city": "Munich",
             "starts_at": starts_at,
-            "ends_at": parse_date(event.get("ends_at") or event.get("end_date")),
-            "all_day": bool(event.get("all_day", False)),
+            "ends_at": ends_at,
+            "all_day": all_day,
             "url": organiser_url,
             "source_name": "Data: Eventsimple",
             "source_url": "https://eventsimple.de",
@@ -114,8 +128,9 @@ def parse_german_data_events(source, start_day, end_day):
         starts_at = parse_date(event.get("start"))
         if not starts_at:
             continue
-        start_dt = datetime.fromisoformat(starts_at)
-        if start_dt.date() < start_day or start_dt.date() > end_day:
+        ends_at = parse_date(event.get("end"))
+        all_day = bool(event.get("allDay", False))
+        if not include_in_near_term(starts_at, ends_at, all_day, start_day, end_day, datetime.now(BERLIN)):
             continue
         fmt = str(event.get("format", "")).casefold()
         category = {
@@ -135,8 +150,8 @@ def parse_german_data_events(source, start_day, end_day):
             "venue": event.get("venue") or None,
             "city": "Munich",
             "starts_at": starts_at,
-            "ends_at": parse_date(event.get("end")),
-            "all_day": bool(event.get("allDay", False)),
+            "ends_at": ends_at,
+            "all_day": all_day,
             "url": event_url,
             "source_name": "German Data Events",
             "source_url": "https://germandataevents.com/en/data/",
