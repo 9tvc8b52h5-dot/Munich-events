@@ -1,1 +1,233 @@
-[]
+[
+  {
+    "id": "daa3e4daa8d9d88d2fa3f3c3",
+    "title": "Who’s Listening? Levels of Automation for AI That Hears Students’ Math Talk",
+    "description": "A talk by Dora Demszky of Stanford on how much work AI should take on when listening to students' small-group math discussions.",
+    "category": "Workshops & meetups",
+    "venue": null,
+    "city": "Munich",
+    "starts_at": "2026-12-14T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/who-s-listening-levels-of-automation-for-ai-that-hears-stude-munich-2026/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "b03dc591ad9cd5735e91f6a3",
+    "title": "AI Tinkerers Munich — Last Demos Before the Code Freeze",
+    "description": "Last AI Tinkerers Munich meetup of the year on 15 December 2026, 18:30 to 22:00 at Predium, with live demos without slides, Q&A, food, drinks and networking.",
+    "category": "Workshops & meetups",
+    "venue": "Predium",
+    "city": "Munich",
+    "starts_at": "2026-12-15T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/ai-tinkerers-munich-last-demos-before-the-code-freeze-munich-2026/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "26ad493cd92b1f6fb61566b9",
+    "title": "AIDIVE AI Transformation Strategist | Munich · 16 December",
+    "description": "A three-day in-person certification programme in Munich from 16 to 18 December 2026 on assessing enterprise AI maturity and building a transformation roadmap, with one online session.",
+    "category": "Workshops & meetups",
+    "venue": "Munich, Munich, Germany",
+    "city": "Munich",
+    "starts_at": "2026-12-16T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/aidive-ai-transformation-strategist-munich-16-december-munich-2026/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "6b431626788c76c179acc345",
+    "title": "Why Your Dark Factory (Will) Fail & Coding is dead. Or is it?",
+    "description": "Microservices meetup in Munich with two talks on how AI is changing software engineering, followed by drinks and networking.",
+    "category": "Workshops & meetups",
+    "venue": "SQUER Munich, August-Everding-Straße 25, 81671 München, Germany",
+    "city": "Munich",
+    "starts_at": "2026-12-16T17:00:00+00:00",
+    "url": "https://germandataevents.com/events/why-your-dark-factory-will-fail-coding-is-dead-or-is-it-munich-2026/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "9b834680c62c4d7ad085ea5f",
+    "title": "Munich Datageeks December Edition",
+    "description": "Munich Datageeks December meetup on 17 December 2026 at TNG Technology Consulting, with a talk on extending Mixture-of-Experts models with new domain expertise.",
+    "category": "Workshops & meetups",
+    "venue": null,
+    "city": "Munich",
+    "starts_at": "2026-12-17T18:00:00+00:00",
+    "url": "https://germandataevents.com/events/munich-datageeks-december-edition-munich-2026/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "56facbabe61f8b13a2a73a86",
+    "title": "From Shadow AI to Governed Innovation",
+    "description": "Health AI Munich event with Jessica Cordes on using AI in healthcare and clinical research while managing risks, data protection and EU AI Act obligations, on 18 December.",
+    "category": "Workshops & meetups",
+    "venue": "Clinovate NET, Pettenkoferstr. 30",
+    "city": "Munich",
+    "starts_at": "2026-12-18T17:00:00+00:00",
+    "url": "https://germandataevents.com/events/from-shadow-ai-to-governed-innovation-munich-2026/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "1321bc044c47a761c6d93e75",
+    "title": "Agentic talks before Christmas",
+    "description": "Relaxed Christmas meetup of AI Agents Munich with a few talks, a look back at the year and networking.",
+    "category": "Workshops & meetups",
+    "venue": null,
+    "city": "Munich",
+    "starts_at": "2026-12-19T09:00:00+00:00",
+    "url": "https://germandataevents.com/events/agentic-talks-before-christmas-munich-2026/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "fd9141dd5993727e513037be",
+    "title": "DLD Munich 2027",
+    "description": "A three-day innovation conference in Munich on digital society, technology and business, where AI has been a leading theme for years; the 2027 venue is not yet confirmed.",
+    "category": "Technology",
+    "venue": null,
+    "city": "Munich",
+    "starts_at": "2027-01-14T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/dld-munich-2027-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "005a37221954a29c82e7eb95",
+    "title": "Cambridge Meets MCML: 4 Day Al Hackathon",
+    "description": "A four-day AI build sprint in Cambridge, co-organised by MCML, where 100 students and researchers form teams to build AI projects.",
+    "category": "Workshops & meetups",
+    "venue": null,
+    "city": "Munich",
+    "starts_at": "2027-01-17T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/cambridge-meets-mcml-4-day-al-hackathon-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "e6e7fcc0660c5c169239353a",
+    "title": "Advanced Humanoid Forum 2027",
+    "description": "A two-day conference on industrial humanoid robotics, physical AI and embodied AI at Midnightbazar in Munich, with demonstration areas and two stages.",
+    "category": "Technology",
+    "venue": "Midnightbazar München",
+    "city": "Munich",
+    "starts_at": "2027-01-20T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/advanced-humanoid-forum-2027-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "12751279297063e6c243ec33",
+    "title": "AIDIVE AI Champion | Munich · 21 January",
+    "description": "Two-day in-person training in Munich on 21 and 22 January 2027 for professionals who support AI adoption in their teams.",
+    "category": "Workshops & meetups",
+    "venue": null,
+    "city": "Munich",
+    "starts_at": "2027-01-21T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/aidive-ai-champion-munich-21-january-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "28f2f7721877c707e1a25e3e",
+    "title": "AIDIVE Agentic Leader | Munich · 25 January",
+    "description": "One-day in-person training in Munich for leaders on delegating work to agentic AI, decision rights and human oversight.",
+    "category": "Workshops & meetups",
+    "venue": null,
+    "city": "Munich",
+    "starts_at": "2027-01-25T08:30:00+00:00",
+    "url": "https://germandataevents.com/events/aidive-agentic-leader-munich-25-january-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "526c6b5ce6e46d898975f788",
+    "title": "appliedAI Developers Meetup #7/9: AI Agent Security: Guardrails and Attack Surfaces",
+    "description": "Developers meetup in Munich on AI agent security, with talks on guardrails for coding agents and attack surfaces.",
+    "category": "Workshops & meetups",
+    "venue": "Munich",
+    "city": "Munich",
+    "starts_at": "2027-01-28T17:30:00+00:00",
+    "url": "https://germandataevents.com/events/appliedai-developers-meetup-7-9-ai-agent-security-guardrails-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "3dff228d25b490dac50b35ed",
+    "title": "Air Street Munich AI meetup",
+    "description": "Evening of talks on AI research and applications in Munich, followed by drinks and networking.",
+    "category": "Workshops & meetups",
+    "venue": "Munich",
+    "city": "Munich",
+    "starts_at": "2027-02-16T16:30:00+00:00",
+    "url": "https://germandataevents.com/events/air-street-munich-ai-meetup-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "4af30f6a4f9301866dc59751",
+    "title": "NAICE 2027",
+    "description": "A conference in Munich on 23 February 2027; tickets are sold through the official site.",
+    "category": "Technology",
+    "venue": "Munich, Germany",
+    "city": "Munich",
+    "starts_at": "2027-02-23T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/naice-2027-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "84106fbbf85350812a56244d",
+    "title": "NAICE 27 — Next Level AI Conference Europe",
+    "description": "Practical conference on agentic AI in companies, with production use cases and lessons learned, organised by Alexander Thamm in Munich.",
+    "category": "Technology",
+    "venue": "Alte Kongresshalle, Am Bavariapark 14, 80339 München",
+    "city": "Munich",
+    "starts_at": "2027-02-23T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/naice-27-next-level-ai-conference-europe-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "30bc2126465862537a27e29b",
+    "title": "German Data Science Days 2027",
+    "description": "Conference in Munich on data science, machine learning and deep learning methods and their use in science and industry.",
+    "category": "Technology",
+    "venue": "München",
+    "city": "Munich",
+    "starts_at": "2027-02-25T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/german-data-science-days-2027-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "0d28a3678613752aa38e01f2",
+    "title": "Enterprise AI Europe 2027",
+    "description": "Enterprise AI Europe 2027 event in Munich; the feed gives no programme details.",
+    "category": "Technology",
+    "venue": "Munich, Germany",
+    "city": "Munich",
+    "starts_at": "2027-03-15T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/enterprise-ai-europe-2027-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "8c59ad3174896238208e9050",
+    "title": "DATA festival 2027",
+    "description": "Festival and conference in Munich on agentic AI and GenAI in production, AI governance and data strategy.",
+    "category": "Technology",
+    "venue": "München",
+    "city": "Munich",
+    "starts_at": "2027-03-17T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/data-festival-2027-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "79882e37603b8e7983b4aadf",
+    "title": "German Robotics Conference 2027",
+    "description": "A robotics conference in Munich on 17 March 2027, with the official site linked.",
+    "category": "Technology",
+    "venue": "Munich, Germany",
+    "city": "Munich",
+    "starts_at": "2027-03-17T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/german-robotics-conference-2027-munich-2027/",
+    "source_name": "German Data Events"
+  },
+  {
+    "id": "3a417af9d2ce5517b1bcbbac",
+    "title": "FINOVAI Summit 2027",
+    "description": "A 2027 summit in Munich on finance and AI; further details are on the organiser's official website.",
+    "category": "Technology",
+    "venue": "Munich, Germany",
+    "city": "Munich",
+    "starts_at": "2027-04-08T00:00:00+00:00",
+    "url": "https://germandataevents.com/events/finovai-summit-2027-munich-2027/",
+    "source_name": "German Data Events"
+  }
+]
