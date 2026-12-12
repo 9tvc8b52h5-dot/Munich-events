@@ -1,8 +1,17 @@
 {
   "sources": [
     {
+      "id": "eventsimple-munich-14-day",
+      "name": "Eventsimple Munich 14-day listings",
+      "type": "eventsimple_json",
+      "url": "https://eventsimple.de/api/events",
+      "city": "Munich",
+      "enabled": true,
+      "window_days": 14
+    },
+    {
       "id": "german-data-events-munich",
-      "name": "German Data Events",
+      "name": "German Data Events Munich",
       "type": "german_data_events_json",
       "url": "https://germandataevents.com/events.json",
       "city": "Munich",
