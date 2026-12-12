@@ -3,6 +3,11 @@ on:
   schedule:
     - cron: "0 5 * * *"
   workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: daily-event-collection
+  cancel-in-progress: false
 jobs:
   collect:
     runs-on: ubuntu-latest
@@ -12,9 +17,16 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r scraper/requirements.txt
-      - run: cp scraper/sources.example.json scraper/sources.json
       - name: Collect events
-        env:
-          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
         run: python scraper/collect.py
+      - name: Publish updated event catalogue
+        run: |
+          if git diff --quiet -- public/events.json; then
+            echo "No catalogue changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/events.json
+          git commit -m "Update daily Munich event catalogue"
+          git push

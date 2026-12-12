@@ -1,0 +1,13 @@
+{
+  "sources": [
+    {
+      "id": "example-feed",
+      "name": "Example feed — replace with a real Munich events RSS/Atom feed",
+      "type": "rss",
+      "url": "https://example.org/events.rss",
+      "category": "Art & culture",
+      "city": "Munich",
+      "enabled": false
+    }
+  ]
+}

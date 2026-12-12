@@ -1,27 +1,31 @@
 # Munich Events
 
-A mobile-first Next.js event discovery PWA for Munich, using Supabase for event storage and a daily RSS/Atom importer.
+A mobile-first event discovery PWA for Munich. GitHub Actions runs the collector every day and publishes a shared JSON event catalogue. Each visitor's saved events are stored locally on their own device.
 
-## Included
+## What is included
 - Responsive event listing, search and category filters.
-- PWA manifest for adding the deployed site to an iPhone home screen.
-- Supabase schema with public read-only access to active events.
-- Python RSS/Atom importer with deduplication and upserts.
-- GitHub Actions scheduled workflow and manual dispatch.
+- Daily GitHub Actions collection job plus a manual Run workflow option.
+- Shared catalogue published as `public/events.json`; no Supabase account or database required.
+- Saved events stored privately in the browser on each device.
+- Cached catalogue fallback for previously loaded events when temporarily offline.
+- PWA manifest for adding the site to an iPhone home screen.
 
-## Setup
-1. Create a Supabase project at https://supabase.com.
-2. Run supabase/schema.sql in the Supabase SQL Editor.
-3. Set GitHub Actions repository secrets SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY. Never expose the service-role key to the browser or commit it.
-4. Configure permitted RSS/Atom feeds in scraper/sources.json based on scraper/sources.example.json. Enable a source only after checking its terms, feed/API license, robots policy and attribution requirements.
-5. Create .env.local with NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_ANON_KEY for local frontend development.
-6. Run npm install and npm run dev. Deploy the Next.js app to Vercel or another Node.js host with the same public environment variables.
-7. After deployment over HTTPS, open the site in iPhone Safari → Share → Add to Home Screen.
+## First-time setup
+1. Add permitted RSS/Atom event feeds to `scraper/sources.json`.
+2. For each source, set a unique `id`, a name, its feed URL, one of the categories below, and `"enabled": true`.
+3. Check each provider's terms, feed/API licence, robots policy and attribution requirements before enabling it.
+4. In GitHub, open **Settings → Actions → General** and ensure workflows have permission to read and write repository contents (the workflow also requests `contents: write`).
+5. Deploy the private repository to Vercel by importing the GitHub repository. No Supabase credentials or frontend environment variables are needed. Vercel can automatically redeploy when the workflow commits a new catalogue.
+6. In GitHub, open **Actions → Daily event collection → Run workflow** to test a collection manually.
+7. Open the deployed site in iPhone Safari → Share → Add to Home Screen.
+
+## Daily schedule
+The workflow runs at 05:00 UTC. That corresponds to 06:00 in Munich during winter and 07:00 during summer time because GitHub cron schedules use UTC.
 
 ## Categories
 Music & nightlife; Food & markets; Art & culture; Technology; Sports; Outdoor activities; Free events; Workshops & meetups.
 
-## Important limitations
-The collector is a generic RSS/Atom importer, not a fully validated event-source integration. Many feeds publish article publication dates rather than event start dates. Add source-specific parsers for event dates, venue, ticket availability and cancellations before treating imported entries as confirmed event listings. The current workflow copies the disabled example feed config; replace that step with a secure source configuration before production use.
+## Data quality and limitations
+The starter collector supports RSS/Atom feeds. It deliberately does not treat publication dates as event start dates; a feed must provide a recognisable event-start field for a date to appear. RSS fields vary, so individual providers may need a small source-specific parser. The example feed is intentionally disabled and is not a real source: the app will show an empty catalogue until real, permitted feeds are configured. The collector does not yet detect cancellations or guarantee completeness.
 
-Map view, saved events, calendar export, notifications and richer source-specific collectors are not implemented yet. Only event listings are public; use separate user-owned tables with row-level security for future personal saved-event data.
+Saved events are local to each browser/device and are not shared between users. The event catalogue itself is shared by everyone who visits the deployed app.
