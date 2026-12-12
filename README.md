@@ -10,13 +10,23 @@ A mobile-first event discovery PWA for Munich. GitHub Actions runs the collector
 - Cached catalogue fallback for previously loaded events when temporarily offline.
 - PWA manifest for adding the site to an iPhone home screen.
 
-## First-time setup
-1. Add permitted RSS/Atom event feeds to `scraper/sources.json`.
-2. For each source, set a unique `id`, a name, its feed URL, one of the categories below, and `"enabled": true`.
+## Event sources and test coverage
+The initial pilot uses the public German Data Events JSON feed for Munich AI/data meetups, workshops, networking and conferences:
+- Feed: https://germandataevents.com/events.json
+- Reuse terms: https://germandataevents.com/data/
+- Listings link to their individual German Data Events pages as required by that source.
+- Only exact-city Munich entries with a real future start timestamp are imported. The collector does not infer an event date from a publication date.
+- The collector checks the feed's generated timestamp and rejects data older than 48 hours. If every enabled source fails, it leaves the existing catalogue untouched rather than publishing an empty list.
+
+This is deliberately a small first test, not full coverage of Munich nightlife, food, arts, sports or outdoor activities. More sources will be added only after their feed/API terms and attribution requirements are checked. Eventsimple's API is technically accessible, but its published fair-use terms prohibit making and redistributing complete copies of its event inventory, so it is not used as a bulk catalogue source.
+
+## Setup and operations
+1. Review permitted feeds/APIs and add them to `scraper/sources.json`.
+2. Each source needs a unique `id`, name, URL, supported type, and `"enabled": true`.
 3. Check each provider's terms, feed/API licence, robots policy and attribution requirements before enabling it.
 4. In GitHub, open **Settings → Actions → General** and ensure workflows have permission to read and write repository contents (the workflow also requests `contents: write`).
-5. Make the repository public (GitHub Free requires a public repository for GitHub Pages), then enable GitHub Pages under **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The `Deploy Munich Events to GitHub Pages` workflow builds and publishes the static site automatically. No Supabase credentials or frontend environment variables are needed.
-6. In GitHub, open **Actions → Daily event collection → Run workflow** to test a collection manually.
+5. GitHub Pages should use **Settings → Pages → Source: GitHub Actions**.
+6. Changes to `scraper/` automatically trigger a collection run. You can also use **Actions → Daily event collection → Run workflow**.
 7. Open `https://9tvc8b52h5-dot.github.io/Munich-events/` in iPhone Safari → Share → Add to Home Screen.
 
 ## Daily schedule
@@ -26,6 +36,6 @@ The workflow runs at 05:00 UTC. That corresponds to 06:00 in Munich during winte
 Music & nightlife; Food & markets; Art & culture; Technology; Sports; Outdoor activities; Free events; Workshops & meetups.
 
 ## Data quality and limitations
-The starter collector supports RSS/Atom feeds. It deliberately does not treat publication dates as event start dates; a feed must provide a recognisable event-start field for a date to appear. RSS fields vary, so individual providers may need a small source-specific parser. The example feed is intentionally disabled and is not a real source: the app will show an empty catalogue until real, permitted feeds are configured. The collector does not yet detect cancellations or guarantee completeness.
+The collector supports RSS/Atom feeds and the German Data Events JSON format. RSS event dates are only populated when a feed supplies a recognisable event-start field; publication dates are never substituted. Individual providers may need a source-specific parser. The collector does not yet detect cancellations independently or guarantee completeness.
 
 Saved events are local to each browser/device and are not shared between users. The event catalogue itself is shared by everyone who visits the deployed app.

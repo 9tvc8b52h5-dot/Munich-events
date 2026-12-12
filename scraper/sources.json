@@ -1,13 +1,13 @@
 {
   "sources": [
     {
-      "id": "example-feed",
-      "name": "Example feed — replace with a real Munich events RSS/Atom feed",
-      "type": "rss",
-      "url": "https://example.org/events.rss",
-      "category": "Art & culture",
+      "id": "german-data-events-munich",
+      "name": "German Data Events",
+      "type": "german_data_events_json",
+      "url": "https://germandataevents.com/events.json",
       "city": "Munich",
-      "enabled": false
+      "max_age_hours": 48,
+      "enabled": true
     }
   ]
 }
