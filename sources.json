@@ -1,0 +1,7 @@
+[
+ {"name": "Open data (infranode)", "format": "infranode", "category": "Event", "url": "https://infranode.dev/api/v1/cities/muenchen/events"},
+ {"name": "IN München concerts", "url": "https://www.in-muenchen.de/konzerte", "category": "Concert"},
+ {"name": "IN München Olympiahalle", "url": "https://www.in-muenchen.de/locations/olympiahalle.html", "category": "Concert"},
+ {"name": "Eventfinder", "url": "https://www.eventfinder.de/muenchen/veranstaltungen/{month}/", "category": "Event"},
+ {"name": "scene.de", "url": "https://scene.de/muenchen/{month}-{year}", "category": "Event"}
+]
