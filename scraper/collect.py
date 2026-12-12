@@ -7,7 +7,7 @@ CATS={"Music & nightlife","Food & markets","Art & culture","Technology","Sports"
 def local(tag): return tag.rsplit("}",1)[-1].lower()
 def text(node,names):
  for c in node.iter():
-  if local(c.tag) in names and c.text and c.text.strip(): return re.sub(r"\\s+"," ",c.text).strip()
+  if local(c.tag) in names and c.text and c.text.strip(): return re.sub(r"\s+"," ",c.text).strip()
  return ""
 def parse_date(s):
  if not s:return None
@@ -27,7 +27,6 @@ def parse(src):
     if local(c.tag)=="link":link=c.attrib.get("href","");break
   if not title or not link:continue
   uid=text(item,{"guid","id"}) or link
-  # Only use fields explicitly intended as event start dates; never mistake an article's publication date for an event date.
   starts=text(item,{"startdate","eventstart","eventstartdate","dtstart","x-start-date"})
   category=src.get("category","Art & culture")
   rows.append({"id":hashlib.sha256((src["id"]+"|"+uid).encode()).hexdigest()[:24],"title":title,"description":text(item,{"description","summary"})[:3000] or None,"category":category if category in CATS else "Art & culture","venue":text(item,{"venue","location"}) or None,"city":src.get("city","Munich"),"starts_at":parse_date(starts),"url":link,"source_name":src["name"]})
