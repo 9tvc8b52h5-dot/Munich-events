@@ -133,7 +133,7 @@ def parse_german_data_events(source, start_day, end_day):
         if not include_in_near_term(starts_at, ends_at, all_day, start_day, end_day, datetime.now(BERLIN)):
             continue
         fmt = str(event.get("format", "")).casefold()
-        category = {
+        category = "Free events" if event.get("free") else {
             "meetup": "Workshops & meetups", "workshop": "Workshops & meetups",
             "networking": "Technology", "webinar": "Technology",
             "conference": "Technology"
@@ -161,7 +161,7 @@ def parse_german_data_events(source, start_day, end_day):
     return rows
 
 
-def load_major_events(start_day):
+def load_major_events(start_day, end_day):
     path = os.path.join(ROOT, "major-events.json")
     with open(path, encoding="utf-8") as file:
         records = json.load(file).get("events", [])
@@ -175,7 +175,7 @@ def load_major_events(start_day):
         event = dict(event)
         event["starts_at"] = starts_at
         event["ends_at"] = parse_date(event.get("ends_at"))
-        event["tier"] = "major"
+        event["tier"] = "near_term" if datetime.fromisoformat(starts_at).date() <= end_day else "major"
         rows.append(event)
     return rows
 
@@ -212,10 +212,16 @@ def main():
     if successes == 0:
         raise SystemExit("No enabled source succeeded; existing public/events.json was left unchanged.")
 
-    for event in load_major_events(today):
-        if event["id"] not in seen:
+    seen_keys = {
+        (e.get("title", "").strip().casefold(), (e.get("starts_at") or "")[:10], (e.get("venue") or "").strip().casefold())
+        for e in events
+    }
+    for event in load_major_events(today, horizon):
+        key = (event.get("title", "").strip().casefold(), (event.get("starts_at") or "")[:10], (event.get("venue") or "").strip().casefold())
+        if event["id"] not in seen and key not in seen_keys:
             events.append(event)
             seen.add(event["id"])
+            seen_keys.add(key)
 
     events.sort(key=lambda e: (e.get("tier") != "near_term", e.get("starts_at") or "", e.get("title", "").lower()))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
