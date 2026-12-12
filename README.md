@@ -15,9 +15,9 @@ A mobile-first event discovery PWA for Munich. GitHub Actions runs the collector
 2. For each source, set a unique `id`, a name, its feed URL, one of the categories below, and `"enabled": true`.
 3. Check each provider's terms, feed/API licence, robots policy and attribution requirements before enabling it.
 4. In GitHub, open **Settings → Actions → General** and ensure workflows have permission to read and write repository contents (the workflow also requests `contents: write`).
-5. Deploy the private repository to Vercel by importing the GitHub repository. No Supabase credentials or frontend environment variables are needed. Vercel can automatically redeploy when the workflow commits a new catalogue.
+5. Make the repository public (GitHub Free requires a public repository for GitHub Pages), then enable GitHub Pages under **Settings → Pages** and choose **GitHub Actions** as the build and deployment source. The `Deploy Munich Events to GitHub Pages` workflow builds and publishes the static site automatically. No Supabase credentials or frontend environment variables are needed.
 6. In GitHub, open **Actions → Daily event collection → Run workflow** to test a collection manually.
-7. Open the deployed site in iPhone Safari → Share → Add to Home Screen.
+7. Open `https://9tvc8b52h5-dot.github.io/Munich-events/` in iPhone Safari → Share → Add to Home Screen.
 
 ## Daily schedule
 The workflow runs at 05:00 UTC. That corresponds to 06:00 in Munich during winter and 07:00 during summer time because GitHub cron schedules use UTC.
