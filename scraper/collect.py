@@ -57,7 +57,7 @@ def parse_eventsimple(source, start_day, end_day):
     params = {
         "from": start_day.isoformat(),
         "to": end_day.isoformat(),
-        "city": "Munich",
+        "city": "München",
         "country": "DE",
         "limit": 2000,
     }
@@ -66,7 +66,7 @@ def parse_eventsimple(source, start_day, end_day):
     payload = response.json()
     rows = []
     for event in payload.get("events", []):
-        if str(event.get("city", "")).strip().casefold() != "munich":
+        if str(event.get("city", "")).strip().casefold() not in {"munich", "münchen"}:
             continue
         starts_at = parse_date(event.get("starts_at") or event.get("start_date"))
         if not starts_at:
