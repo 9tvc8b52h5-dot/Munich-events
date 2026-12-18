@@ -4,3 +4,20 @@
 html{scroll-behavior:smooth;scroll-padding-top:82px}.sectionhead[id]{scroll-margin-top:82px}.jumpnav{position:sticky;top:8px;z-index:5;display:flex;gap:8px;padding:8px;margin:12px 0 18px;border:1px solid var(--line);border-radius:14px;background:#0b1020eF;backdrop-filter:blur(12px)}.jumpnav a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;color:var(--text);text-decoration:none;font-size:13px;font-weight:700}.jumpnav a span{color:var(--accent);font-variant-numeric:tabular-nums}@media(max-width:380px){.jumpnav a{font-size:12px;padding:7px 5px;gap:5px}}
 
 .tennis-section{margin:28px 0 34px;scroll-margin-top:82px}.tennis-section .sectionhead{align-items:flex-start}.tennis-section .sectionhead h2{margin:0 0 6px}.tennis-intro{color:var(--muted);font-size:14px;line-height:1.5;margin:0;max-width:620px}.tennis-date-label{display:block;color:var(--muted);font-size:13px;margin:14px 0 6px}.tennis-date{border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--text);padding:10px 12px;font:inherit;color-scheme:dark;max-width:220px}.tennis-grid{display:grid;gap:12px;margin-top:14px}.tennis-card{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:16px;display:flex;flex-direction:column;align-items:flex-start}.tennis-card h3{font-size:18px;margin:12px 0 5px}.tennis-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:4px 0}.tennis-card-top{display:flex;justify-content:space-between;align-items:center;gap:8px;width:100%;flex-wrap:wrap}.court-count{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:5px 8px;border-radius:999px}.tennis-detail{margin:8px 0 14px!important}.tennis-link{display:inline-block;margin-top:auto;padding:10px 12px;border-radius:10px;background:var(--accent);color:#24180f;text-decoration:none;font-size:13px;font-weight:800}.tennis-note{color:var(--muted);font-size:12px;line-height:1.55;margin-top:14px}@media(min-width:700px){.tennis-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+
+.main-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;position:sticky;top:8px;z-index:8;padding:8px;margin:12px 0 20px;border:1px solid var(--line);border-radius:15px;background:#0b1020ed;backdrop-filter:blur(12px)}
+.main-tab{border:1px solid var(--line);border-radius:10px;padding:11px 8px;background:transparent;color:var(--muted);font:inherit;font-size:14px;font-weight:750;cursor:pointer}
+.main-tab.active{background:var(--accent);border-color:var(--accent);color:#24180f}
+.tool-section{margin:24px 0 34px;min-height:45vh}
+.tool-section>.sectionhead{align-items:flex-start}
+.cinema-overview-link{display:inline-block;margin:8px 0 12px;padding:11px 14px;border-radius:10px;background:var(--accent);color:#24180f;text-decoration:none;font-size:14px;font-weight:800}
+.cinema-note{color:var(--muted);font-size:13px;line-height:1.55;margin:4px 0 16px}
+.cinema-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+.cinema-card{border:1px solid var(--line);background:var(--panel);border-radius:17px;padding:16px;display:flex;flex-direction:column;align-items:flex-start}
+.cinema-card h3{font-size:18px;margin:10px 0 5px}
+.cinema-card p{color:var(--muted);font-size:13px;line-height:1.5;margin:5px 0}
+.cinema-small{font-size:12px;color:var(--muted);font-weight:500}
+.cinema-links{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px}
+.cinema-links a{color:var(--accent);font-size:13px;font-weight:750}
+@media(min-width:640px){.cinema-grid{grid-template-columns:1fr 1fr}}
